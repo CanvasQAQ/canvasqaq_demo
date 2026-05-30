@@ -1,5 +1,6 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import BlankToolTemplateView from './views/BlankToolTemplateView.vue'
+import ChartReaderView from './views/ChartReaderView.vue'
 import DocsView from './views/DocsView.vue'
 import FolderAnalyzerView from './views/FolderAnalyzerView.vue'
 import HistoryView from './views/HistoryView.vue'
@@ -11,6 +12,7 @@ export const router = createRouter({
   routes: [
     { path: '/', component: ToolCenterView },
     { path: '/tools/folder-analyzer', component: FolderAnalyzerView },
+    { path: '/tools/chart-reader', component: ChartReaderView },
     { path: '/tools/blank-template', component: BlankToolTemplateView },
     { path: '/history', component: HistoryView },
     { path: '/settings', component: SettingsView },

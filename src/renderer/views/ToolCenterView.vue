@@ -29,7 +29,13 @@ onMounted(() => {
 })
 
 function openTool(id: string) {
-  void router.push(id === 'folder-analyzer' ? '/tools/folder-analyzer' : '/tools/blank-template')
+  const routes: Record<string, string> = {
+    'folder-analyzer': '/tools/folder-analyzer',
+    'chart-reader': '/tools/chart-reader',
+    'blank-tool-template': '/tools/blank-template'
+  }
+
+  void router.push(routes[id] ?? '/tools/blank-template')
 }
 </script>
 

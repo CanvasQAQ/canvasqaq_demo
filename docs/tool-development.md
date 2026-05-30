@@ -32,6 +32,14 @@ await store.start('my-tool', {
 
 Use shared components such as `RunToolbar`, `ProgressPanel`, `LogViewer`, `ResultPanel`, and `PathPicker` for standard pages. Use `taskApi` directly when a page needs custom behavior.
 
+For chart pages, emit a `chart` event from Python:
+
+```json
+{"type":"chart","title":"Monthly Sales","labels":["Jan","Feb"],"values":[120,180]}
+```
+
+Then render it with `SimpleBarChart` or a custom chart component.
+
 ## Debug Without GUI
 
 ```bash

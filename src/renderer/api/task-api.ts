@@ -30,6 +30,13 @@ const browserFallbackBridge: ScriptGuiBridge = {
       timeoutMs: 30 * 60 * 1000
     },
     {
+      id: 'chart-reader',
+      name: 'CSV 图表示例',
+      description: '读取测试 CSV 文件，并在前端绘制柱状图。',
+      script: 'tools/python/chart_reader/run.py',
+      timeoutMs: 10 * 60 * 1000
+    },
+    {
       id: 'blank-tool-template',
       name: '空白工具模板',
       description: '复制这个工具结构来接入新的 Python 脚本。',
@@ -51,7 +58,21 @@ const browserFallbackBridge: ScriptGuiBridge = {
 
     window.setTimeout(() => emitFallback({ type: 'log', level: 'info', message: '浏览器预览模式：模拟任务启动' }), 100)
     window.setTimeout(() => emitFallback({ type: 'progress', percent: 45, message: '正在模拟处理数据' }), 350)
-    window.setTimeout(() => emitFallback({ type: 'table', name: '文件清单', path: 'artifacts/files.json' }), 650)
+    if (toolId === 'chart-reader') {
+      window.setTimeout(
+        () =>
+          emitFallback({
+            type: 'chart',
+            title: '月度销售额',
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            values: [120, 180, 150, 220, 260, 210]
+          }),
+        600
+      )
+      window.setTimeout(() => emitFallback({ type: 'artifact', name: '图表数据', path: 'artifacts/chart-data.json' }), 650)
+    } else {
+      window.setTimeout(() => emitFallback({ type: 'table', name: '文件清单', path: 'artifacts/files.json' }), 650)
+    }
     window.setTimeout(() => emitFallback({ type: 'result', path: 'result.json' }), 700)
     window.setTimeout(() => emitFallback({ type: 'progress', percent: 100, message: '模拟任务完成' }), 750)
     window.setTimeout(() => emitFallback({ type: 'done', message: '处理完成' }), 800)

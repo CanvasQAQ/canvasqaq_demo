@@ -31,7 +31,15 @@ const unsubscribe = taskApi.onEvent((event) => {
 })
 ```
 
-Events include `log`, `progress`, `artifact`, `table`, `result`, `done`, and `error`.
+Events include `log`, `progress`, `artifact`, `table`, `chart`, `result`, `done`, and `error`.
+
+Chart events can be rendered directly by Vue pages:
+
+```ts
+if (event.type === 'chart') {
+  console.log(event.title, event.labels, event.values)
+}
+```
 
 ## Cancel A Task
 

@@ -31,4 +31,17 @@ describe('parseTaskEventLine', () => {
       message: 'Ignored malformed task event'
     })
   })
+
+  it('parses a chart event with labels and values', () => {
+    const event = parseTaskEventLine(
+      '{"type":"chart","title":"Monthly Sales","labels":["Jan","Feb"],"values":[120,180]}'
+    )
+
+    expect(event).toEqual({
+      type: 'chart',
+      title: 'Monthly Sales',
+      labels: ['Jan', 'Feb'],
+      values: [120, 180]
+    })
+  })
 })

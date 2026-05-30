@@ -6,6 +6,7 @@ export type TaskEvent =
   | { type: 'progress'; percent: number; message?: string; timestamp?: string }
   | { type: 'artifact'; name: string; path: string; timestamp?: string }
   | { type: 'table'; name: string; path: string; timestamp?: string }
+  | { type: 'chart'; title: string; labels: string[]; values: number[]; timestamp?: string }
   | { type: 'result'; path: string; timestamp?: string }
   | { type: 'done'; message?: string; timestamp?: string }
   | { type: 'error'; userMessage: string; detail?: string; timestamp?: string }

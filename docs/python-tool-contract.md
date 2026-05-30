@@ -20,6 +20,7 @@ python3 run.py --params /absolute/path/params.json --job-dir /absolute/path/job
 {"type":"progress","percent":50,"message":"Halfway"}
 {"type":"artifact","name":"Report","path":"artifacts/report.xlsx"}
 {"type":"table","name":"Rows","path":"artifacts/rows.json"}
+{"type":"chart","title":"Monthly Sales","labels":["Jan","Feb"],"values":[120,180]}
 {"type":"result","path":"result.json"}
 {"type":"done","message":"Completed"}
 ```

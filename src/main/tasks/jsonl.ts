@@ -57,6 +57,21 @@ export function parseTaskEventLine(line: string): TaskEvent {
       }
     }
 
+    if (event.type === 'chart' && hasText(event, 'title') && Array.isArray(event.labels) && Array.isArray(event.values)) {
+      const labels = event.labels
+      const values = event.values
+
+      if (labels.every((item) => typeof item === 'string') && values.every((item) => typeof item === 'number')) {
+        return {
+          type: 'chart',
+          title: String(event.title),
+          labels,
+          values,
+          timestamp: typeof event.timestamp === 'string' ? event.timestamp : undefined
+        }
+      }
+    }
+
     if (event.type === 'result' && hasText(event, 'path')) {
       return {
         type: 'result',

@@ -15,6 +15,14 @@ export function createDefaultToolRegistry(): ToolRegistry {
   })
 
   registry.register({
+    id: 'chart-reader',
+    name: 'CSV 图表示例',
+    description: '读取测试 CSV 文件，并在前端绘制柱状图。',
+    script: join(appRoot, 'tools/python/chart_reader/run.py'),
+    timeoutMs: 10 * 60 * 1000
+  })
+
+  registry.register({
     id: 'blank-tool-template',
     name: '空白工具模板',
     description: '复制这个工具结构来接入新的 Python 脚本。',
