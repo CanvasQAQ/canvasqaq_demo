@@ -1,27 +1,36 @@
-# Task API
+# 任务 API
 
-The renderer talks to Electron through `window.scriptGui`, wrapped by `src/renderer/api/task-api.ts`.
+前端通过 `src/renderer/api/task-api.ts` 调用 Electron 暴露的 `window.scriptGui`。普通工具页面推荐使用 `useTaskStore()`；复杂页面可以直接使用 `taskApi`。
 
-## List Tools
+## 列出工具
 
 ```ts
 const tools = await taskApi.listTools()
 ```
 
-Each tool has `id`, `name`, `description`, `script`, and `timeoutMs`.
-
-## Start A Task
+每个工具包含：
 
 ```ts
-const job = await taskApi.start('folder-analyzer', {
-  inputDir: '/Users/example/data',
-  includeHidden: false
+{
+  id: string
+  name: string
+  description: string
+  script: string
+  timeoutMs: number
+}
+```
+
+## 启动任务
+
+```ts
+const job = await taskApi.start('chart-reader', {
+  inputFile: 'tools/python/chart_reader/test_data/cell_viability_assay.csv'
 })
 ```
 
-`start()` returns as soon as Electron creates the job and launches Python. The job status is usually `running`.
+`start()` 会在 Electron 创建 job 并启动 Python 后返回。任务事件通过 `onEvent()` 持续推送。
 
-## Listen To Events
+## 监听任务事件
 
 ```ts
 const unsubscribe = taskApi.onEvent((event) => {
@@ -31,37 +40,71 @@ const unsubscribe = taskApi.onEvent((event) => {
 })
 ```
 
-Events include `log`, `progress`, `artifact`, `table`, `chart`, `result`, `done`, and `error`.
-
-Chart events can be rendered directly by Vue pages:
+不用监听时调用：
 
 ```ts
-if (event.type === 'chart') {
-  console.log(event.title, event.labels, event.values)
-}
+unsubscribe()
 ```
 
-## Cancel A Task
+## 取消任务
 
 ```ts
 const cancelledJob = await taskApi.cancel(job.id)
 ```
 
-Cancellation terminates the active Python child process and stores the job as `cancelled`.
+取消会终止当前 Python 子进程，并把 job 状态记录为 `cancelled`。
 
-## Load History
+## 读取历史记录
 
 ```ts
 const history = await taskApi.listHistory()
 ```
 
-History records are saved under Electron `userData/jobs/history.json`.
+历史记录保存在 Electron `userData/jobs/history.json`。
 
-## Select A Path
+## 选择文件或文件夹
 
 ```ts
 const inputDir = await taskApi.selectPath({ kind: 'directory' })
 const inputFile = await taskApi.selectPath({ kind: 'file' })
 ```
 
-Use this for safe native file and folder selection.
+在 Electron 中会打开原生选择窗口。浏览器预览模式下这个 API 返回 `null`。
+
+## 常见事件类型
+
+```ts
+event.type === 'log'
+event.type === 'progress'
+event.type === 'artifact'
+event.type === 'table'
+event.type === 'chart'
+event.type === 'boxplot'
+event.type === 'line-chart'
+event.type === 'pie-chart'
+event.type === 'pivot-table'
+event.type === 'result'
+event.type === 'done'
+event.type === 'error'
+```
+
+科研图表示例：
+
+```ts
+if (event.type === 'boxplot') {
+  console.log(event.title, event.groups)
+}
+
+if (event.type === 'line-chart') {
+  console.log(event.xLabels, event.series)
+}
+
+if (event.type === 'pie-chart') {
+  console.log(event.slices)
+}
+
+if (event.type === 'pivot-table') {
+  console.log(event.rows, event.columns, event.values)
+}
+```
+
