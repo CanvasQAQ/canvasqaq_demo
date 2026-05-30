@@ -1,9 +1,14 @@
 import { app, BrowserWindow } from 'electron'
 import { join } from 'node:path'
 import { registerTaskIpc } from './ipc/task-ipc'
+import { registerTerminalIpc } from './ipc/terminal-ipc'
 import { createDefaultToolRegistry } from './tasks/default-tools'
 import { JobStore } from './tasks/job-store'
 import { TaskRunner } from './tasks/task-runner'
+import { createDefaultTerminalPresets } from './terminal/default-presets'
+import { TerminalRunner } from './terminal/terminal-runner'
+import { TerminalService } from './terminal/terminal-service'
+import { TerminalStore } from './terminal/terminal-store'
 
 async function createWindow() {
   const mainWindow = new BrowserWindow({
@@ -29,7 +34,14 @@ async function createWindow() {
 app.whenReady().then(async () => {
   const registry = createDefaultToolRegistry()
   const store = new JobStore(join(app.getPath('userData'), 'jobs'))
+  const terminalStore = new TerminalStore(join(app.getPath('userData'), 'terminal'))
+  const terminalService = new TerminalService({
+    store: terminalStore,
+    runner: new TerminalRunner(),
+    presets: createDefaultTerminalPresets()
+  })
   registerTaskIpc(new TaskRunner({ registry, store }))
+  registerTerminalIpc(terminalService)
   await createWindow()
 })
 
