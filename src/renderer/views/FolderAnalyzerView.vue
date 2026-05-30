@@ -8,8 +8,8 @@
       <RunToolbar :running="store.running" @run="run" @cancel="cancel" @rerun="run" />
     </div>
 
-    <el-row :gutter="16">
-      <el-col :span="9">
+    <div class="analyzer-layout">
+      <div>
         <el-card shadow="never" class="section">
           <template #header>参数</template>
           <el-form label-position="top">
@@ -22,12 +22,12 @@
           </el-form>
         </el-card>
         <ProgressPanel :percent="progress.percent" :message="progress.message" />
-      </el-col>
-      <el-col :span="15">
+      </div>
+      <div>
         <LogViewer class="section" :logs="logs" />
         <ResultPanel :result-path="resultPath" :artifacts="artifacts" />
-      </el-col>
-    </el-row>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -67,3 +67,17 @@ function cancel() {
   void store.cancel()
 }
 </script>
+
+<style scoped>
+.analyzer-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(300px, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 980px) {
+  .analyzer-layout {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
