@@ -1,4 +1,4 @@
-import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
+import { spawn, type ChildProcess } from 'node:child_process'
 import { appendFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { parseTaskEventLine } from './jsonl'
@@ -103,7 +103,7 @@ export class PythonProcessRunner {
   }
 }
 
-function terminate(child: ChildProcessWithoutNullStreams): void {
+function terminate(child: ChildProcess): void {
   if (!child.killed) {
     child.kill('SIGTERM')
   }
