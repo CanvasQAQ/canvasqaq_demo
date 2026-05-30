@@ -1,6 +1,6 @@
 # Chart Reader Demo Tool
 
-This demo reads `test_data/monthly_sales.csv`, emits a `chart` event for the renderer, and writes chart data to `result.json`.
+This demo reads `test_data/cell_viability_assay.csv`, emits research chart events for the renderer, and writes chart data to `result.json`.
 
 Run manually:
 

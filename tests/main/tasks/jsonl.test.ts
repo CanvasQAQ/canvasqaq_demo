@@ -44,4 +44,50 @@ describe('parseTaskEventLine', () => {
       values: [120, 180]
     })
   })
+
+  it('parses research chart events', () => {
+    expect(
+      parseTaskEventLine(
+        '{"type":"boxplot","title":"Distribution","groups":[{"label":"Control","min":1,"q1":2,"median":3,"q3":4,"max":5}]}'
+      )
+    ).toEqual({
+      type: 'boxplot',
+      title: 'Distribution',
+      groups: [{ label: 'Control', min: 1, q1: 2, median: 3, q3: 4, max: 5 }]
+    })
+
+    expect(
+      parseTaskEventLine(
+        '{"type":"line-chart","title":"Trend","xLabels":["T0","T1"],"series":[{"name":"Control","values":[1,2]}]}'
+      )
+    ).toEqual({
+      type: 'line-chart',
+      title: 'Trend',
+      xLabels: ['T0', 'T1'],
+      series: [{ name: 'Control', values: [1, 2] }]
+    })
+
+    expect(
+      parseTaskEventLine('{"type":"pie-chart","title":"Cohort","slices":[{"label":"A","value":3},{"label":"B","value":2}]}')
+    ).toEqual({
+      type: 'pie-chart',
+      title: 'Cohort',
+      slices: [
+        { label: 'A', value: 3 },
+        { label: 'B', value: 2 }
+      ]
+    })
+
+    expect(
+      parseTaskEventLine(
+        '{"type":"pivot-table","title":"Mean by Group","rows":["Control"],"columns":["T0"],"values":[[98.2]]}'
+      )
+    ).toEqual({
+      type: 'pivot-table',
+      title: 'Mean by Group',
+      rows: ['Control'],
+      columns: ['T0'],
+      values: [[98.2]]
+    })
+  })
 })

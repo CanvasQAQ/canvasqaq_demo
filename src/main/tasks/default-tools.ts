@@ -16,8 +16,8 @@ export function createDefaultToolRegistry(): ToolRegistry {
 
   registry.register({
     id: 'chart-reader',
-    name: 'CSV 图表示例',
-    description: '读取测试 CSV 文件，并在前端绘制柱状图。',
+    name: '科研图表示例',
+    description: '读取实验 CSV，绘制箱线图、折线图、扇形图和 pivot 表。',
     script: join(appRoot, 'tools/python/chart_reader/run.py'),
     timeoutMs: 10 * 60 * 1000
   })

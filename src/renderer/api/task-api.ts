@@ -31,8 +31,8 @@ const browserFallbackBridge: ScriptGuiBridge = {
     },
     {
       id: 'chart-reader',
-      name: 'CSV 图表示例',
-      description: '读取测试 CSV 文件，并在前端绘制柱状图。',
+      name: '科研图表示例',
+      description: '读取实验 CSV，绘制箱线图、折线图、扇形图和 pivot 表。',
       script: 'tools/python/chart_reader/run.py',
       timeoutMs: 10 * 60 * 1000
     },
@@ -62,14 +62,59 @@ const browserFallbackBridge: ScriptGuiBridge = {
       window.setTimeout(
         () =>
           emitFallback({
-            type: 'chart',
-            title: '月度销售额',
-            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-            values: [120, 180, 150, 220, 260, 210]
+            type: 'boxplot',
+            title: '各处理组细胞活性分布',
+            groups: [
+              { label: 'Control', min: 92.8, q1: 94.03, median: 96, q3: 97.67, max: 99.1 },
+              { label: 'LowDose', min: 72.5, q1: 74.8, median: 88.15, q3: 96.95, max: 98 },
+              { label: 'HighDose', min: 39.7, q1: 43.7, median: 69.05, q3: 96.42, max: 97.6 }
+            ]
+          }),
+        520
+      )
+      window.setTimeout(
+        () =>
+          emitFallback({
+            type: 'line-chart',
+            title: '不同时间点平均细胞活性',
+            xLabels: ['0h', '24h', '48h'],
+            series: [
+              { name: 'Control', values: [98.4, 96.1, 93.4] },
+              { name: 'LowDose', values: [97.45, 88.08, 73.82] },
+              { name: 'HighDose', values: [96.92, 68.85, 41.9] }
+            ]
           }),
         600
       )
-      window.setTimeout(() => emitFallback({ type: 'artifact', name: '图表数据', path: 'artifacts/chart-data.json' }), 650)
+      window.setTimeout(
+        () =>
+          emitFallback({
+            type: 'pie-chart',
+            title: '样本分组占比',
+            slices: [
+              { label: 'Control', value: 12 },
+              { label: 'LowDose', value: 12 },
+              { label: 'HighDose', value: 12 }
+            ]
+          }),
+        680
+      )
+      window.setTimeout(
+        () =>
+          emitFallback({
+            type: 'pivot-table',
+            title: '平均细胞活性 Pivot 表',
+            rows: ['Control', 'LowDose', 'HighDose'],
+            columns: ['0h', '24h', '48h'],
+            values: [
+              [98.4, 96.1, 93.4],
+              [97.45, 88.08, 73.82],
+              [96.92, 68.85, 41.9]
+            ]
+          }),
+        760
+      )
+      window.setTimeout(() => emitFallback({ type: 'artifact', name: '科研图表数据', path: 'artifacts/research-chart-data.json' }), 820)
     } else {
       window.setTimeout(() => emitFallback({ type: 'table', name: '文件清单', path: 'artifacts/files.json' }), 650)
     }
