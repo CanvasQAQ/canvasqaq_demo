@@ -7,6 +7,11 @@
       </div>
     </div>
     <div class="tool-grid">
+      <el-card shadow="hover" class="tool-card terminal-tool-card">
+        <h3>终端</h3>
+        <p>运行预设命令，实时查看输出，并在需要时发送简单输入。</p>
+        <el-button type="primary" @click="router.push('/terminal')">打开</el-button>
+      </el-card>
       <el-card v-for="tool in store.tools" :key="tool.id" shadow="hover" class="tool-card">
         <h3>{{ tool.name }}</h3>
         <p>{{ tool.description }}</p>
@@ -62,5 +67,9 @@ function openTool(id: string) {
   margin: 0 0 18px;
   color: #64748b;
   line-height: 1.6;
+}
+
+.terminal-tool-card {
+  border-color: #bfdbfe;
 }
 </style>

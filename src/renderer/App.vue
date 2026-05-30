@@ -17,6 +17,10 @@
           <el-icon><Clock /></el-icon>
           <span>运行历史</span>
         </el-menu-item>
+        <el-menu-item index="/terminal">
+          <el-icon><Monitor /></el-icon>
+          <span>终端</span>
+        </el-menu-item>
         <el-menu-item index="/settings">
           <el-icon><Setting /></el-icon>
           <span>设置</span>
@@ -36,5 +40,5 @@
 </template>
 
 <script setup lang="ts">
-import { Clock, Document, Grid, Setting } from '@element-plus/icons-vue'
+import { Clock, Document, Grid, Monitor, Setting } from '@element-plus/icons-vue'
 </script>

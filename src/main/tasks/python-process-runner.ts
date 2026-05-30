@@ -37,6 +37,7 @@ export class PythonProcessRunner {
     let cancelled = false
     let stdoutBuffer = ''
     let stderrBuffer = ''
+    let outputQueue = Promise.resolve()
 
     const timeout = setTimeout(() => {
       timedOut = true
@@ -62,18 +63,19 @@ export class PythonProcessRunner {
     }
 
     child.stdout.on('data', (chunk: Buffer) => {
-      void recordStdout(chunk)
+      outputQueue = outputQueue.then(() => recordStdout(chunk))
     })
 
     child.stderr.on('data', (chunk: Buffer) => {
       const text = chunk.toString('utf8')
       stderrBuffer += text
-      void appendFile(join(options.jobDir, 'stderr.log'), text, 'utf8')
+      outputQueue = outputQueue.then(() => appendFile(join(options.jobDir, 'stderr.log'), text, 'utf8'))
     })
 
     const result = new Promise<PythonRunResult>((resolve) => {
       child.on('close', async (exitCode, signal) => {
         clearTimeout(timeout)
+        await outputQueue
 
         if (stdoutBuffer.trim()) {
           await recordEvent(parseTaskEventLine(stdoutBuffer))
