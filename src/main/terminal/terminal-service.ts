@@ -133,6 +133,14 @@ export class TerminalService {
     await this.options.store.clearTasks()
   }
 
+  async deleteTask(taskId: string): Promise<void> {
+    if (this.activeTasks.has(taskId)) {
+      throw new Error('任务仍在运行，请先停止后再删除')
+    }
+
+    await this.options.store.deleteTask(taskId)
+  }
+
   async waitForTask(taskId: string): Promise<TerminalTaskRecord> {
     const active = this.activeTasks.get(taskId)
     if (active) {

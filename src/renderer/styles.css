@@ -134,8 +134,8 @@ body {
 
 .terminal-dock {
   display: grid;
-  flex: 1;
-  min-height: 280px;
+  flex: 0 0 clamp(220px, 33vh, 320px);
+  min-height: 0;
   grid-template-rows: 42px minmax(0, 1fr);
   overflow: hidden;
   border: 1px solid #283244;
@@ -149,8 +149,9 @@ body {
   z-index: 20;
   top: 24px;
   right: 24px;
-  bottom: 24px;
+  bottom: auto;
   left: 256px;
+  height: min(680px, 72vh);
   min-height: 0;
   box-shadow: 0 18px 60px rgb(15 23 42 / 28%);
 }
@@ -224,7 +225,6 @@ body {
   border-radius: 7px;
   background: #111827;
   color: inherit;
-  cursor: pointer;
   text-align: left;
 }
 
@@ -249,6 +249,13 @@ body {
   gap: 8px;
 }
 
+.terminal-task-actions {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+}
+
 .terminal-task-command,
 .terminal-task-time,
 .terminal-empty-state {
@@ -267,15 +274,27 @@ body {
   min-width: 0;
   min-height: 0;
   grid-template-rows: minmax(0, 1fr) auto;
+  background: #111827;
 }
 
 .terminal-pane {
   min-height: 0;
   padding: 8px;
+  background: #111827;
+}
+
+.terminal-dock.light .terminal-output-wrap,
+.terminal-dock.light .terminal-pane {
+  background: #f8fafc;
 }
 
 .terminal-pane .xterm {
   height: 100%;
+}
+
+.terminal-pane .xterm-viewport,
+.terminal-pane .xterm-screen {
+  background-color: transparent !important;
 }
 
 .terminal-input-row {
@@ -305,5 +324,15 @@ body {
   .terminal-task-list {
     border-right: 0;
     border-bottom: 1px solid #283244;
+  }
+}
+
+@media (max-width: 760px) {
+  .terminal-dock.expanded {
+    top: 12px;
+    right: 12px;
+    bottom: auto;
+    left: 12px;
+    height: min(620px, 78vh);
   }
 }

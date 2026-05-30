@@ -11,6 +11,7 @@ interface TerminalBridge {
   writeInput: (taskId: string, text: string) => Promise<void>
   readOutput: (taskId: string) => Promise<string>
   clearTasks: () => Promise<void>
+  deleteTask: (taskId: string) => Promise<void>
   onEvent: (handler: (event: TerminalEvent) => void) => () => void
 }
 
@@ -66,6 +67,13 @@ const browserFallbackBridge: TerminalBridge = {
     for (const key of Object.keys(fallbackOutputs)) {
       delete fallbackOutputs[key]
     }
+  },
+  deleteTask: async (taskId) => {
+    const index = fallbackTasks.findIndex((task) => task.id === taskId)
+    if (index >= 0) {
+      fallbackTasks.splice(index, 1)
+    }
+    delete fallbackOutputs[taskId]
   },
   onEvent: (handler) => {
     listeners.add(handler)
@@ -129,5 +137,6 @@ export const terminalApi = {
   writeInput: (taskId: string, text: string) => bridge().writeInput(taskId, text),
   readOutput: (taskId: string) => bridge().readOutput(taskId),
   clearTasks: () => bridge().clearTasks(),
+  deleteTask: (taskId: string) => bridge().deleteTask(taskId),
   onEvent: (handler: (event: TerminalEvent) => void) => bridge().onEvent(handler)
 }

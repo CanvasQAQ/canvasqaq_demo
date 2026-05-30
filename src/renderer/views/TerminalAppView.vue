@@ -42,6 +42,7 @@
       @stop-selected="stopSelected"
       @send-input="sendInput"
       @clear-tasks="clearTasks"
+      @delete-task="deleteTask"
     />
   </section>
 </template>
@@ -112,6 +113,21 @@ async function clearTasks() {
   } catch (error) {
     if (error === 'cancel' || error === 'close') return
     ElMessage.error(error instanceof Error ? error.message : '清空列表失败')
+  }
+}
+
+async function deleteTask(taskId: string) {
+  try {
+    await ElMessageBox.confirm('删除后会清理这个任务的历史输出日志。', '删除终端任务', {
+      confirmButtonText: '删除',
+      cancelButtonText: '取消',
+      type: 'warning'
+    })
+    await store.deleteTask(taskId)
+    ElMessage.success('任务已删除')
+  } catch (error) {
+    if (error === 'cancel' || error === 'close') return
+    ElMessage.error(error instanceof Error ? error.message : '删除任务失败')
   }
 }
 </script>

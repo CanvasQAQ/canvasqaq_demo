@@ -67,6 +67,20 @@ export const useTerminalStore = defineStore('terminal-store', () => {
     selectedTaskId.value = null
   }
 
+  async function deleteTask(taskId: string) {
+    await terminalApi.deleteTask(taskId)
+    tasks.value = tasks.value.filter((task) => task.id !== taskId)
+    const { [taskId]: _removed, ...remainingOutputs } = outputsByTaskId.value
+    outputsByTaskId.value = remainingOutputs
+
+    if (selectedTaskId.value === taskId) {
+      selectedTaskId.value = tasks.value[0]?.id ?? null
+      if (selectedTaskId.value) {
+        await loadTaskOutput(selectedTaskId.value)
+      }
+    }
+  }
+
   function toggleExpanded() {
     expanded.value = !expanded.value
   }
@@ -123,6 +137,7 @@ export const useTerminalStore = defineStore('terminal-store', () => {
     updateSettings,
     selectTask,
     clearTasks,
+    deleteTask,
     toggleExpanded
   }
 })

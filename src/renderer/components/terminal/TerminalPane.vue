@@ -3,6 +3,7 @@
 </template>
 
 <script setup lang="ts">
+import { FitAddon } from '@xterm/addon-fit'
 import { Terminal } from '@xterm/xterm'
 import '@xterm/xterm/css/xterm.css'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -15,6 +16,8 @@ const props = defineProps<{
 
 const terminalHost = ref<HTMLElement | null>(null)
 let terminal: Terminal | null = null
+let fitAddon: FitAddon | null = null
+let resizeObserver: ResizeObserver | null = null
 
 onMounted(() => {
   terminal = new Terminal({
@@ -27,11 +30,19 @@ onMounted(() => {
     theme: themeConfig(props.theme)
   })
 
+  fitAddon = new FitAddon()
+  terminal.loadAddon(fitAddon)
   terminal.open(terminalHost.value!)
+  fitTerminal()
+  resizeObserver = new ResizeObserver(() => fitTerminal())
+  resizeObserver.observe(terminalHost.value!)
   writeOutput(props.output)
 })
 
 onBeforeUnmount(() => {
+  resizeObserver?.disconnect()
+  resizeObserver = null
+  fitAddon = null
   terminal?.dispose()
   terminal = null
 })
@@ -52,8 +63,17 @@ watch(
 
 function writeOutput(output: string) {
   if (!terminal) return
-  terminal.clear()
+  terminal.reset()
+  fitTerminal()
   terminal.write(output || '\x1b[90m等待任务输出...\x1b[0m')
+}
+
+function fitTerminal() {
+  try {
+    fitAddon?.fit()
+  } catch {
+    // xterm can throw before layout has a measurable size; the next resize tick will fit it.
+  }
 }
 
 function themeConfig(theme: TerminalTheme) {
@@ -67,7 +87,7 @@ function themeConfig(theme: TerminalTheme) {
   }
 
   return {
-    background: '#0b1020',
+    background: '#111827',
     foreground: '#e5e7eb',
     cursor: '#93c5fd',
     selectionBackground: '#334155'

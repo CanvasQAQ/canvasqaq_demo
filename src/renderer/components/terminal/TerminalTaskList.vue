@@ -1,20 +1,29 @@
 <template>
   <aside class="terminal-task-list">
-    <button
+    <div
       v-for="task in tasks"
       :key="task.id"
       class="terminal-task-item"
       :class="{ active: task.id === selectedTaskId }"
-      type="button"
       @click="$emit('select', task.id)"
     >
       <span class="terminal-task-topline">
         <strong>{{ task.title }}</strong>
-        <el-tag size="small" :type="statusType(task.status)">{{ statusLabel(task.status) }}</el-tag>
+        <span class="terminal-task-actions">
+          <el-tag size="small" :type="statusType(task.status)">{{ statusLabel(task.status) }}</el-tag>
+          <el-button
+            size="small"
+            text
+            :disabled="task.status === 'running'"
+            @click.stop="$emit('delete', task.id)"
+          >
+            删除
+          </el-button>
+        </span>
       </span>
       <span class="terminal-task-command">{{ commandLabel(task) }}</span>
       <span class="terminal-task-time">{{ formatTime(task.startedAt) }}</span>
-    </button>
+    </div>
     <div v-if="tasks.length === 0" class="terminal-empty-state">还没有终端任务</div>
   </aside>
 </template>
@@ -29,6 +38,7 @@ defineProps<{
 
 defineEmits<{
   select: [taskId: string]
+  delete: [taskId: string]
 }>()
 
 function commandLabel(task: TerminalTaskRecord) {

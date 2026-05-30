@@ -104,6 +104,17 @@ export class TerminalStore {
     await mkdir(this.tasksDir, { recursive: true })
   }
 
+  async deleteTask(taskId: string): Promise<void> {
+    const tasks = await this.listTasks()
+    const task = tasks.find((item) => item.id === taskId)
+    if (!task) {
+      throw new Error(`Unknown terminal task: ${taskId}`)
+    }
+
+    await this.saveTasks(tasks.filter((item) => item.id !== taskId))
+    await rm(task.taskDir, { recursive: true, force: true })
+  }
+
   private async ensureRoot(): Promise<void> {
     await mkdir(this.tasksDir, { recursive: true })
   }

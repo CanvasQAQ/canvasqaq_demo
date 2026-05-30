@@ -92,4 +92,25 @@ describe('useTerminalStore', () => {
     expect(store.selectedTask).toBeNull()
     expect(store.selectedOutput).toBe('')
   })
+
+  it('deletes one task and selects the next available task', async () => {
+    const secondTask: TerminalTaskRecord = { ...runningTask, id: 'task-2', title: 'Second' }
+    vi.spyOn(terminalApi, 'listPresets').mockResolvedValue([])
+    vi.spyOn(terminalApi, 'listTasks').mockResolvedValue([runningTask, secondTask])
+    vi.spyOn(terminalApi, 'readOutput').mockResolvedValue('old output\n')
+    vi.spyOn(terminalApi, 'getSettings').mockResolvedValue({
+      theme: 'dark',
+      allowFreeCommand: false,
+      defaultCwd: '/tmp'
+    })
+    vi.spyOn(terminalApi, 'onEvent').mockReturnValue(() => undefined)
+    vi.spyOn(terminalApi, 'deleteTask').mockResolvedValue()
+
+    const store = useTerminalStore()
+    await store.load()
+    await store.deleteTask('task-1')
+
+    expect(store.tasks.map((task) => task.id)).toEqual(['task-2'])
+    expect(store.selectedTask?.id).toBe('task-2')
+  })
 })

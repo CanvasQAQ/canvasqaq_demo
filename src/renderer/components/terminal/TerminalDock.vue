@@ -13,7 +13,12 @@
     </header>
 
     <div class="terminal-dock-body">
-      <TerminalTaskList :tasks="tasks" :selected-task-id="selectedTask?.id ?? null" @select="$emit('select-task', $event)" />
+      <TerminalTaskList
+        :tasks="tasks"
+        :selected-task-id="selectedTask?.id ?? null"
+        @select="$emit('select-task', $event)"
+        @delete="$emit('delete-task', $event)"
+      />
       <div class="terminal-output-wrap">
         <TerminalPane :output="output" :theme="theme" />
         <div class="terminal-input-row">
@@ -51,6 +56,7 @@ const emit = defineEmits<{
   'stop-selected': []
   'send-input': [text: string]
   'clear-tasks': []
+  'delete-task': [taskId: string]
 }>()
 
 const stdinText = ref('')

@@ -71,4 +71,33 @@ describe('TerminalStore', () => {
     expect(await store.listTasks()).toEqual([])
     await expect(store.readOutput(task.id)).rejects.toThrow('Unknown terminal task')
   })
+
+  it('deletes one task and keeps the other tasks', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'terminal-store-'))
+    const store = new TerminalStore(root)
+    const first = await store.createTask({
+      title: 'First',
+      command: 'node',
+      args: ['-e', 'console.log("first")'],
+      cwd: root,
+      source: 'preset',
+      presetId: 'first'
+    })
+    const second = await store.createTask({
+      title: 'Second',
+      command: 'node',
+      args: ['-e', 'console.log("second")'],
+      cwd: root,
+      source: 'preset',
+      presetId: 'second'
+    })
+
+    await store.appendOutput(first.id, 'stdout', 'first\n')
+    await store.appendOutput(second.id, 'stdout', 'second\n')
+    await store.deleteTask(first.id)
+
+    expect((await store.listTasks()).map((task) => task.id)).toEqual([second.id])
+    await expect(store.readOutput(first.id)).rejects.toThrow('Unknown terminal task')
+    expect(await store.readOutput(second.id)).toBe('second\n')
+  })
 })

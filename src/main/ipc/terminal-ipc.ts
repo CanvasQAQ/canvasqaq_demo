@@ -16,6 +16,7 @@ export function registerTerminalIpc(terminalService: TerminalService): void {
   ipcMain.handle('terminal:write-input', (_event, taskId: string, text: string) => terminalService.writeInput(taskId, text))
   ipcMain.handle('terminal:output:read', (_event, taskId: string) => terminalService.readOutput(taskId))
   ipcMain.handle('terminal:tasks:clear', () => terminalService.clearTasks())
+  ipcMain.handle('terminal:task:delete', (_event, taskId: string) => terminalService.deleteTask(taskId))
 
   terminalService.onEvent((terminalEvent) => {
     for (const window of BrowserWindow.getAllWindows()) {

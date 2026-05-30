@@ -87,4 +87,21 @@ describe('TerminalService', () => {
     await service.clearTasks()
     expect(await service.listTasks()).toEqual([])
   })
+
+  it('deletes a completed task from history', async () => {
+    const preset: TerminalPresetCommand = {
+      id: 'echo',
+      title: 'Echo',
+      description: 'Echo preset',
+      command: 'node',
+      args: ['-e', 'console.log("delete-me")']
+    }
+    const { service } = await createService([preset])
+
+    const task = await service.startPreset('echo')
+    await service.waitForTask(task.id)
+    await service.deleteTask(task.id)
+
+    expect(await service.listTasks()).toEqual([])
+  })
 })

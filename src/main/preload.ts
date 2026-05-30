@@ -22,6 +22,7 @@ contextBridge.exposeInMainWorld('scriptGui', {
     writeInput: (taskId: string, text: string) => ipcRenderer.invoke('terminal:write-input', taskId, text),
     readOutput: (taskId: string) => ipcRenderer.invoke('terminal:output:read', taskId),
     clearTasks: () => ipcRenderer.invoke('terminal:tasks:clear'),
+    deleteTask: (taskId: string) => ipcRenderer.invoke('terminal:task:delete', taskId),
     onEvent: (handler: (event: unknown) => void) => {
       const listener = (_event: Electron.IpcRendererEvent, terminalEvent: unknown) => handler(terminalEvent)
       ipcRenderer.on('terminal:event', listener)
