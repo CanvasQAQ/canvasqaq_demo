@@ -8,6 +8,7 @@
 2. [Python 工具契约](python-tool-contract.md)
 3. [任务 API](task-api.md)
 4. [新增工具开发指南](tool-development.md)
+5. [打包与分发](packaging.md)
 
 ## 当前示例工具
 
@@ -52,4 +53,3 @@ src/renderer/views/BlankToolTemplateView.vue
 - Vue 页面可以高度定制，不强制所有工具都用同一种表单。
 - 每次任务运行都有独立 job 目录，保留参数、日志、结果和产物。
 - 给非技术用户看的错误提示要友好，详细 traceback 和 stderr 留给开发者。
-

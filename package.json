@@ -3,11 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "description": "Desktop scaffold for wrapping Python scripts with Vue, Electron, and Element Plus.",
+  "author": "Script GUI Studio",
   "main": "dist/main/main.js",
   "scripts": {
     "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && npm run build:main && electron .\"",
     "build": "vue-tsc --noEmit && vite build && npm run build:main",
     "build:main": "tsc -p tsconfig.node.json",
+    "pack:dir": "npm run build && electron-builder --dir",
+    "dist:linux": "npm run build && electron-builder --linux AppImage --x64",
+    "dist:linux:arm64": "npm run build && electron-builder --linux AppImage --arm64",
+    "dist:mac": "npm run build && electron-builder --mac dmg zip",
+    "dist:all": "npm run build && electron-builder --mac dmg zip --linux AppImage --x64",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "vue-tsc --noEmit",
@@ -26,11 +32,61 @@
     "@vue/test-utils": "^2.4.6",
     "concurrently": "^9.1.0",
     "electron": "^34.0.0",
+    "electron-builder": "^26.8.1",
     "happy-dom": "^15.11.0",
     "typescript": "^5.7.0",
     "vite": "^6.0.0",
     "vitest": "^2.1.0",
     "vue-tsc": "^2.2.0",
     "wait-on": "^8.0.0"
+  },
+  "build": {
+    "appId": "com.scriptgui.studio",
+    "productName": "Script GUI Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "tools/python",
+        "to": "tools/python",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "docs",
+        "to": "docs",
+        "filter": [
+          "*.md"
+        ]
+      }
+    ],
+    "asar": true,
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.developer-tools",
+      "identity": null
+    },
+    "dmg": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Development",
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "appImage": {
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    }
   }
 }

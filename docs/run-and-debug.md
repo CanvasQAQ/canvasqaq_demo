@@ -30,6 +30,58 @@ npm run build
 
 构建成功说明前端、主进程 TypeScript 和 Vite 打包都能通过。
 
+## 生成最终产物
+
+最终可分发产物由 `electron-builder` 生成，输出到：
+
+```text
+release/
+```
+
+### 免安装目录包
+
+```bash
+npm run pack:dir
+```
+
+这个命令会生成一个未压缩的应用目录，适合本机快速检查打包后的文件结构。
+
+### Linux AppImage
+
+```bash
+npm run dist:linux
+```
+
+默认生成 Linux x64 AppImage。目标产物类似：
+
+```text
+release/Script GUI Studio-0.1.0-x86_64.AppImage
+```
+
+Linux 用户通常可以：
+
+```bash
+chmod +x "Script GUI Studio-0.1.0-x86_64.AppImage"
+./"Script GUI Studio-0.1.0-x86_64.AppImage"
+```
+
+### macOS DMG / ZIP
+
+```bash
+npm run dist:mac
+```
+
+目标产物通常包括：
+
+```text
+release/Script GUI Studio-0.1.0-arm64.dmg
+release/Script GUI Studio-0.1.0-arm64-mac.zip
+```
+
+`.dmg` 是 macOS 上最常见的分发形式；用户打开后把 app 拖进 Applications。`.zip` 是压缩后的 `.app`，适合内部传递或后续自动更新。
+
+当前配置跳过 macOS 签名，没有 Apple Developer ID 签名和 notarization。内部测试可以先用；如果要发给更多 macOS 用户，后续需要补正式签名和公证流程。
+
 ## 单元测试
 
 ```bash
@@ -88,4 +140,3 @@ exit.json
 ### 长任务需要取消
 
 前端调用 `taskApi.cancel(job.id)`，Electron 会终止对应 Python 子进程。若 Python 自己又启动 shell 子命令，应在 Python 侧管理这些子命令，保证取消时一起清理。
-

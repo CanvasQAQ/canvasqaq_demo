@@ -69,6 +69,41 @@ npm run build
 - Vite 前端构建
 - Electron 主进程 TypeScript 构建
 
+## 生成可运行包 / 安装包
+
+项目使用 `electron-builder` 生成最终产物，输出目录为 `release/`。
+
+生成当前平台的免安装目录包：
+
+```bash
+npm run pack:dir
+```
+
+生成 Linux x64 AppImage：
+
+```bash
+npm run dist:linux
+```
+
+生成 macOS 安装包：
+
+```bash
+npm run dist:mac
+```
+
+macOS 会生成：
+
+- `.dmg`：最常见的 macOS 分发格式，用户打开后拖到 Applications。
+- `.zip`：压缩后的 `.app`，适合内部传递或自动更新场景。
+
+一次性尝试生成 macOS + Linux：
+
+```bash
+npm run dist:all
+```
+
+注意：跨平台打包会受当前操作系统限制。macOS 上生成 `.dmg` 最稳；Linux AppImage 通常建议在 Linux 环境或 CI 中生成。如果本机生成失败，可以把同样命令放到 Linux CI 里跑。
+
 ## 测试
 
 ```bash
@@ -144,4 +179,3 @@ tests/
 4. 在 `src/renderer/router.ts` 添加路由。
 5. 在 `src/main/tasks/default-tools.ts` 注册工具。
 6. 使用 `npm test` 和 `npm run build` 验证。
-
