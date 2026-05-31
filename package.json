@@ -48,6 +48,7 @@
     "directories": {
       "output": "release"
     },
+    "icon": "assets/app-icon.png",
     "files": [
       "dist/**/*",
       "package.json"

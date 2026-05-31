@@ -9,6 +9,7 @@ import { createDefaultTerminalPresets } from './terminal/default-presets'
 import { TerminalRunner } from './terminal/terminal-runner'
 import { TerminalService } from './terminal/terminal-service'
 import { TerminalStore } from './terminal/terminal-store'
+import { shouldQuitOnWindowAllClosed } from './app-lifecycle'
 
 async function createWindow() {
   const mainWindow = new BrowserWindow({
@@ -46,7 +47,7 @@ app.whenReady().then(async () => {
 })
 
 app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') {
+  if (shouldQuitOnWindowAllClosed(process.platform, app.isPackaged)) {
     app.quit()
   }
 })

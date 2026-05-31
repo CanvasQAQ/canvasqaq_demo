@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="180" y1="120" x2="860" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22c55e"/>
+      <stop offset="0.52" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="240" y1="260" x2="800" y2="740" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <rect x="198" y="254" width="628" height="516" rx="72" fill="url(#panel)" stroke="#a7f3d0" stroke-width="18"/>
+  <circle cx="278" cy="332" r="22" fill="#ef4444"/>
+  <circle cx="346" cy="332" r="22" fill="#f59e0b"/>
+  <circle cx="414" cy="332" r="22" fill="#22c55e"/>
+  <path d="M300 470l92 78-92 78" fill="none" stroke="#5eead4" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M458 638h196" fill="none" stroke="#e5e7eb" stroke-width="44" stroke-linecap="round"/>
+  <text x="512" y="486" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="132" font-weight="800" fill="#ffffff" opacity="0.96">SG</text>
+</svg>

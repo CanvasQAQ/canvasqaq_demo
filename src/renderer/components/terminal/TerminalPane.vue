@@ -8,6 +8,7 @@ import { Terminal } from '@xterm/xterm'
 import '@xterm/xterm/css/xterm.css'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import type { TerminalTheme } from '../../types/terminal'
+import { createTerminalWritePlan } from './output-diff'
 
 const props = defineProps<{
   output: string
@@ -18,6 +19,7 @@ const terminalHost = ref<HTMLElement | null>(null)
 let terminal: Terminal | null = null
 let fitAddon: FitAddon | null = null
 let resizeObserver: ResizeObserver | null = null
+let writtenOutput = ''
 
 onMounted(() => {
   terminal = new Terminal({
@@ -63,9 +65,18 @@ watch(
 
 function writeOutput(output: string) {
   if (!terminal) return
-  terminal.reset()
-  fitTerminal()
-  terminal.write(output || '\x1b[90m等待任务输出...\x1b[0m')
+  const fallback = output || '\x1b[90m等待任务输出...\x1b[0m'
+  const plan = createTerminalWritePlan(writtenOutput, fallback)
+
+  if (plan.reset) {
+    terminal.reset()
+    fitTerminal()
+  }
+
+  if (plan.data) {
+    terminal.write(plan.data)
+  }
+  writtenOutput = fallback
 }
 
 function fitTerminal() {
